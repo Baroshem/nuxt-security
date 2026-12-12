@@ -52,6 +52,11 @@ describe('[nuxt-security] SSG support of CSP', async () => {
     expect(externalStyleHashes).toBe(expectedExternalStyleHashes)
   })
 
+  it('applies the nuxt-security:routeRules hook to prerendered headers', async () => {
+    const res = await fetch('/')
+    expect(res.headers.get('x-frame-options')).toBe('DENY')
+  })
+
   it('also sets CSP via headers for pre-rendered pages', async () => {
     const res = await fetch('/')
 

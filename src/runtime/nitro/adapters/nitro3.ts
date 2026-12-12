@@ -6,7 +6,7 @@ import type { NitroApp } from 'nitro/types'
 // The server runtime on Nitro v3, see nitro2.ts
 export * from 'nitro/h3'
 export { useRuntimeConfig } from 'nitro/runtime-config'
-export { useStorage } from 'nitro/storage'
+export { useKV as useStorage } from 'nitro/kv'
 export const defineNitroPlugin = definePlugin
 
 /**
