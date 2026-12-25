@@ -43,6 +43,12 @@ export function getKeyFromName(headerName: string) {
   return key
 }
 
+// Nuxt concatenates arrays when it merges layer configs, so a layer's `'none'` can end up next to the app's sources, where browsers ignore it and log a warning
+function normalizeSources(sources: string[]) {
+  const unique = [...new Set(sources.map(source => source.trim()))]
+  return unique.length > 1 ? unique.filter(source => source !== "'none'") : unique
+}
+
 /**
  *
  * Gigen a valid OptionKey, converts a header object value into its corresponding string format
@@ -63,9 +69,7 @@ export function headerStringFromObject(optionKey: OptionKey, optionValue: Exclud
         } else {
           const stringifiedSources = (typeof sources === 'string')
             ? sources
-            : (sources as string[])
-              .map(source => source.trim())
-              .join(' ')
+            : normalizeSources(sources as string[]).join(' ')
           return `${directive} ${stringifiedSources};`
         }
       })
